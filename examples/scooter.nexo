@@ -1,0 +1,1011 @@
+{
+  "format": "nexo",
+  "version": 1,
+  "name": "Electric kick scooter",
+  "description": "A worked example: a folding electric scooter for city commuting.",
+  "currency": "EUR",
+  "items": [
+    {
+      "id": "REQ-001",
+      "title": "Range",
+      "text": "The scooter shall travel at least 25 km on one charge at 20 km/h on flat ground.",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "performance",
+      "priority": "must",
+      "method": "test",
+      "rationale": "Commuters ride 10 km each way."
+    },
+    {
+      "id": "REQ-002",
+      "title": "Battery capacity",
+      "text": "The battery shall store at least 360 Wh.",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "performance",
+      "priority": "must",
+      "method": "analysis",
+      "rationale": "Derived from the range and the motor's consumption."
+    },
+    {
+      "id": "REQ-003",
+      "title": "Mass",
+      "text": "The scooter shall weigh no more than 16 kg.",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "constraint",
+      "priority": "must",
+      "method": "inspection",
+      "rationale": "It is carried up stairs."
+    },
+    {
+      "id": "REQ-004",
+      "title": "Folded length",
+      "text": "The folded scooter shall be shorter than 55 cm.",
+      "state": "in_review",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "interface",
+      "priority": "should",
+      "method": "inspection",
+      "rationale": "It has to fit under a train seat."
+    },
+    {
+      "id": "REQ-005",
+      "title": "Braking distance",
+      "text": "The scooter shall stop within 4 m from 20 km/h on a dry road.",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "safety",
+      "priority": "must",
+      "method": "test",
+      "rationale": "Traffic safety."
+    },
+    {
+      "id": "REQ-006",
+      "title": "Water protection",
+      "text": "The electronics shall withstand splashes from any direction.",
+      "state": "draft",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "regulatory",
+      "priority": "should",
+      "method": "test",
+      "rationale": "Riding in the rain."
+    },
+    {
+      "id": "REQ-007",
+      "title": "Companion app",
+      "text": "The scooter shall show its charge on a phone.",
+      "state": "draft",
+      "owner": "Team",
+      "tags": [],
+      "kind": "requirement",
+      "class": "functional",
+      "priority": "wont",
+      "method": "demonstration",
+      "rationale": "Postponed to the second version."
+    },
+    {
+      "id": "PRT-001",
+      "title": "Scooter",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "SC-100",
+      "revision": "B",
+      "sourcing": "make",
+      "mass_kg": 5.2,
+      "unit_cost": 48.0
+    },
+    {
+      "id": "PRT-002",
+      "title": "Frame and fold joint",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "SC-110",
+      "revision": "B",
+      "sourcing": "make",
+      "mass_kg": 3.9,
+      "unit_cost": 62.0
+    },
+    {
+      "id": "PRT-003",
+      "title": "Battery pack 36 V 10 Ah",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "BT-360",
+      "revision": "A",
+      "sourcing": "buy",
+      "mass_kg": 2.4,
+      "unit_cost": 140.0
+    },
+    {
+      "id": "PRT-004",
+      "title": "Hub motor 350 W",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "MT-350",
+      "revision": "A",
+      "sourcing": "buy",
+      "mass_kg": 3.1,
+      "unit_cost": 95.0
+    },
+    {
+      "id": "PRT-005",
+      "title": "Controller",
+      "text": "",
+      "state": "in_review",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "EC-036",
+      "revision": "C",
+      "sourcing": "make",
+      "mass_kg": 0.25,
+      "unit_cost": 24.0
+    },
+    {
+      "id": "PRT-006",
+      "title": "Disc brake set",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "BR-160",
+      "revision": "A",
+      "sourcing": "buy",
+      "mass_kg": 0.6,
+      "unit_cost": 31.0
+    },
+    {
+      "id": "PRT-007",
+      "title": "M6 × 20 bolt",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "M6-20",
+      "revision": "A",
+      "sourcing": "buy",
+      "mass_kg": 0.012,
+      "unit_cost": 0.15
+    },
+    {
+      "id": "PRT-008",
+      "title": "Deck",
+      "text": "",
+      "state": "draft",
+      "owner": "Team",
+      "tags": [],
+      "kind": "part",
+      "number": "SC-120",
+      "revision": "A",
+      "sourcing": "make",
+      "mass_kg": null,
+      "unit_cost": null
+    },
+    {
+      "id": "VER-001",
+      "title": "Range test on the track",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "verification",
+      "method": "test",
+      "outcome": "pass",
+      "evidence": "reports/range-2026-11.pdf"
+    },
+    {
+      "id": "VER-002",
+      "title": "Weigh the prototype",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "verification",
+      "method": "inspection",
+      "outcome": "pass",
+      "evidence": "reports/mass.csv"
+    },
+    {
+      "id": "VER-003",
+      "title": "Braking test, dry",
+      "text": "",
+      "state": "in_review",
+      "owner": "Team",
+      "tags": [],
+      "kind": "verification",
+      "method": "test",
+      "outcome": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "VER-004",
+      "title": "Capacity from the cell datasheet",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "verification",
+      "method": "analysis",
+      "outcome": "pass",
+      "evidence": "analysis/capacity.abaco"
+    },
+    {
+      "id": "RSK-001",
+      "title": "Battery overheats while charging",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "risk",
+      "function": "Store energy",
+      "failure_mode": "Cell overheats during charging",
+      "effect": "Fire",
+      "cause": "Charger fault or damaged cell",
+      "rating": {
+        "severity": 10,
+        "occurrence": 3,
+        "detection": 4
+      },
+      "action": "Pack temperature cut-off in the controller; certified charger",
+      "residual": {
+        "severity": 10,
+        "occurrence": 2,
+        "detection": 2
+      }
+    },
+    {
+      "id": "RSK-002",
+      "title": "Fold joint opens while riding",
+      "text": "",
+      "state": "draft",
+      "owner": "Team",
+      "tags": [],
+      "kind": "risk",
+      "function": "Hold the stem",
+      "failure_mode": "Latch releases under load",
+      "effect": "Rider falls",
+      "cause": "Wear in the latch",
+      "rating": {
+        "severity": 9,
+        "occurrence": 4,
+        "detection": 6
+      },
+      "action": "",
+      "residual": null
+    },
+    {
+      "id": "RSK-003",
+      "title": "Brake fades on a long descent",
+      "text": "",
+      "state": "draft",
+      "owner": "Team",
+      "tags": [],
+      "kind": "risk",
+      "function": "Stop",
+      "failure_mode": "Pads overheat",
+      "effect": "Longer stopping distance",
+      "cause": "Long descents",
+      "rating": {
+        "severity": 6,
+        "occurrence": 3,
+        "detection": 4
+      },
+      "action": "Heat test on the track",
+      "residual": null
+    },
+    {
+      "id": "ART-001",
+      "title": "Frame drawing",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "artifact",
+      "app": "forja",
+      "path": "drawings/frame.dxf",
+      "revision": "B",
+      "hash": ""
+    },
+    {
+      "id": "ART-002",
+      "title": "Frame solid model",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "artifact",
+      "app": "torno",
+      "path": "models/frame.torno",
+      "revision": "B",
+      "hash": ""
+    },
+    {
+      "id": "ART-003",
+      "title": "Controller schematic",
+      "text": "",
+      "state": "in_review",
+      "owner": "Team",
+      "tags": [],
+      "kind": "artifact",
+      "app": "circuito",
+      "path": "electronics/controller.circuito",
+      "revision": "C",
+      "hash": ""
+    },
+    {
+      "id": "ART-004",
+      "title": "Range model",
+      "text": "",
+      "state": "released",
+      "owner": "Team",
+      "tags": [],
+      "kind": "artifact",
+      "app": "abaco",
+      "path": "analysis/capacity.abaco",
+      "revision": "A",
+      "hash": ""
+    }
+  ],
+  "links": [
+    {
+      "from": "REQ-002",
+      "to": "REQ-001",
+      "kind": "derives_from"
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-002",
+      "kind": "contains",
+      "quantity": 1.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-003",
+      "kind": "contains",
+      "quantity": 1.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-004",
+      "kind": "contains",
+      "quantity": 1.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-005",
+      "kind": "contains",
+      "quantity": 1.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-006",
+      "kind": "contains",
+      "quantity": 1.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-008",
+      "kind": "contains",
+      "quantity": 1.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "PRT-007",
+      "kind": "contains",
+      "quantity": 8.0
+    },
+    {
+      "from": "PRT-001",
+      "to": "REQ-003",
+      "kind": "satisfies"
+    },
+    {
+      "from": "PRT-003",
+      "to": "REQ-002",
+      "kind": "satisfies"
+    },
+    {
+      "from": "PRT-004",
+      "to": "REQ-001",
+      "kind": "satisfies"
+    },
+    {
+      "from": "PRT-006",
+      "to": "REQ-005",
+      "kind": "satisfies"
+    },
+    {
+      "from": "PRT-002",
+      "to": "REQ-004",
+      "kind": "satisfies"
+    },
+    {
+      "from": "VER-001",
+      "to": "REQ-001",
+      "kind": "verifies"
+    },
+    {
+      "from": "VER-002",
+      "to": "REQ-003",
+      "kind": "verifies"
+    },
+    {
+      "from": "VER-003",
+      "to": "REQ-005",
+      "kind": "verifies"
+    },
+    {
+      "from": "VER-004",
+      "to": "REQ-002",
+      "kind": "verifies"
+    },
+    {
+      "from": "PRT-005",
+      "to": "RSK-001",
+      "kind": "mitigates"
+    },
+    {
+      "from": "PRT-006",
+      "to": "RSK-003",
+      "kind": "mitigates"
+    },
+    {
+      "from": "PRT-002",
+      "to": "ART-001",
+      "kind": "references"
+    },
+    {
+      "from": "PRT-002",
+      "to": "ART-002",
+      "kind": "references"
+    },
+    {
+      "from": "PRT-005",
+      "to": "ART-003",
+      "kind": "references"
+    },
+    {
+      "from": "VER-004",
+      "to": "ART-004",
+      "kind": "references"
+    }
+  ],
+  "changes": [
+    {
+      "id": "ECO-001",
+      "title": "Bigger battery",
+      "reason": "Range fell short in the first test",
+      "state": "proposed",
+      "affected": [
+        "PRT-003",
+        "REQ-002"
+      ]
+    }
+  ],
+  "baselines": [
+    {
+      "name": "Design review 1",
+      "at": "2026-11-20",
+      "items": [
+        {
+          "id": "REQ-001",
+          "title": "Range",
+          "text": "The scooter shall travel at least 25 km on one charge at 20 km/h on flat ground.",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "performance",
+          "priority": "must",
+          "method": "test",
+          "rationale": "Commuters ride 10 km each way."
+        },
+        {
+          "id": "REQ-002",
+          "title": "Battery capacity",
+          "text": "The battery shall store at least 360 Wh.",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "performance",
+          "priority": "must",
+          "method": "analysis",
+          "rationale": "Derived from the range and the motor's consumption."
+        },
+        {
+          "id": "REQ-003",
+          "title": "Mass",
+          "text": "The scooter shall weigh no more than 16 kg.",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "constraint",
+          "priority": "must",
+          "method": "inspection",
+          "rationale": "It is carried up stairs."
+        },
+        {
+          "id": "REQ-004",
+          "title": "Folded length",
+          "text": "The folded scooter shall be shorter than 55 cm.",
+          "state": "in_review",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "interface",
+          "priority": "should",
+          "method": "inspection",
+          "rationale": "It has to fit under a train seat."
+        },
+        {
+          "id": "REQ-005",
+          "title": "Braking distance",
+          "text": "The scooter shall stop within 4 m from 20 km/h on a dry road.",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "safety",
+          "priority": "must",
+          "method": "test",
+          "rationale": "Traffic safety."
+        },
+        {
+          "id": "REQ-006",
+          "title": "Water protection",
+          "text": "The electronics shall withstand splashes from any direction.",
+          "state": "draft",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "regulatory",
+          "priority": "should",
+          "method": "test",
+          "rationale": "Riding in the rain."
+        },
+        {
+          "id": "REQ-007",
+          "title": "Companion app",
+          "text": "The scooter shall show its charge on a phone.",
+          "state": "draft",
+          "owner": "Team",
+          "tags": [],
+          "kind": "requirement",
+          "class": "functional",
+          "priority": "wont",
+          "method": "demonstration",
+          "rationale": "Postponed to the second version."
+        },
+        {
+          "id": "PRT-001",
+          "title": "Scooter",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "SC-100",
+          "revision": "B",
+          "sourcing": "make",
+          "mass_kg": 5.2,
+          "unit_cost": 48.0
+        },
+        {
+          "id": "PRT-002",
+          "title": "Frame and fold joint",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "SC-110",
+          "revision": "B",
+          "sourcing": "make",
+          "mass_kg": 3.9,
+          "unit_cost": 62.0
+        },
+        {
+          "id": "PRT-003",
+          "title": "Battery pack 36 V 10 Ah",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "BT-360",
+          "revision": "A",
+          "sourcing": "buy",
+          "mass_kg": 2.4,
+          "unit_cost": 140.0
+        },
+        {
+          "id": "PRT-004",
+          "title": "Hub motor 350 W",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "MT-350",
+          "revision": "A",
+          "sourcing": "buy",
+          "mass_kg": 3.1,
+          "unit_cost": 95.0
+        },
+        {
+          "id": "PRT-005",
+          "title": "Controller",
+          "text": "",
+          "state": "in_review",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "EC-036",
+          "revision": "C",
+          "sourcing": "make",
+          "mass_kg": 0.25,
+          "unit_cost": 24.0
+        },
+        {
+          "id": "PRT-006",
+          "title": "Disc brake set",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "BR-160",
+          "revision": "A",
+          "sourcing": "buy",
+          "mass_kg": 0.6,
+          "unit_cost": 31.0
+        },
+        {
+          "id": "PRT-007",
+          "title": "M6 × 20 bolt",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "M6-20",
+          "revision": "A",
+          "sourcing": "buy",
+          "mass_kg": 0.012,
+          "unit_cost": 0.15
+        },
+        {
+          "id": "PRT-008",
+          "title": "Deck",
+          "text": "",
+          "state": "draft",
+          "owner": "Team",
+          "tags": [],
+          "kind": "part",
+          "number": "SC-120",
+          "revision": "A",
+          "sourcing": "make",
+          "mass_kg": null,
+          "unit_cost": null
+        },
+        {
+          "id": "VER-001",
+          "title": "Range test on the track",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "verification",
+          "method": "test",
+          "outcome": "pass",
+          "evidence": "reports/range-2026-11.pdf"
+        },
+        {
+          "id": "VER-002",
+          "title": "Weigh the prototype",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "verification",
+          "method": "inspection",
+          "outcome": "pass",
+          "evidence": "reports/mass.csv"
+        },
+        {
+          "id": "VER-003",
+          "title": "Braking test, dry",
+          "text": "",
+          "state": "in_review",
+          "owner": "Team",
+          "tags": [],
+          "kind": "verification",
+          "method": "test",
+          "outcome": "pending",
+          "evidence": ""
+        },
+        {
+          "id": "VER-004",
+          "title": "Capacity from the cell datasheet",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "verification",
+          "method": "analysis",
+          "outcome": "pass",
+          "evidence": "analysis/capacity.abaco"
+        },
+        {
+          "id": "RSK-001",
+          "title": "Battery overheats while charging",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "risk",
+          "function": "Store energy",
+          "failure_mode": "Cell overheats during charging",
+          "effect": "Fire",
+          "cause": "Charger fault or damaged cell",
+          "rating": {
+            "severity": 10,
+            "occurrence": 3,
+            "detection": 4
+          },
+          "action": "Pack temperature cut-off in the controller; certified charger",
+          "residual": {
+            "severity": 10,
+            "occurrence": 2,
+            "detection": 2
+          }
+        },
+        {
+          "id": "RSK-002",
+          "title": "Fold joint opens while riding",
+          "text": "",
+          "state": "draft",
+          "owner": "Team",
+          "tags": [],
+          "kind": "risk",
+          "function": "Hold the stem",
+          "failure_mode": "Latch releases under load",
+          "effect": "Rider falls",
+          "cause": "Wear in the latch",
+          "rating": {
+            "severity": 9,
+            "occurrence": 4,
+            "detection": 6
+          },
+          "action": "",
+          "residual": null
+        },
+        {
+          "id": "RSK-003",
+          "title": "Brake fades on a long descent",
+          "text": "",
+          "state": "draft",
+          "owner": "Team",
+          "tags": [],
+          "kind": "risk",
+          "function": "Stop",
+          "failure_mode": "Pads overheat",
+          "effect": "Longer stopping distance",
+          "cause": "Long descents",
+          "rating": {
+            "severity": 6,
+            "occurrence": 3,
+            "detection": 4
+          },
+          "action": "Heat test on the track",
+          "residual": null
+        },
+        {
+          "id": "ART-001",
+          "title": "Frame drawing",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "artifact",
+          "app": "forja",
+          "path": "drawings/frame.dxf",
+          "revision": "B",
+          "hash": ""
+        },
+        {
+          "id": "ART-002",
+          "title": "Frame solid model",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "artifact",
+          "app": "torno",
+          "path": "models/frame.torno",
+          "revision": "B",
+          "hash": ""
+        },
+        {
+          "id": "ART-003",
+          "title": "Controller schematic",
+          "text": "",
+          "state": "in_review",
+          "owner": "Team",
+          "tags": [],
+          "kind": "artifact",
+          "app": "circuito",
+          "path": "electronics/controller.circuito",
+          "revision": "C",
+          "hash": ""
+        },
+        {
+          "id": "ART-004",
+          "title": "Range model",
+          "text": "",
+          "state": "released",
+          "owner": "Team",
+          "tags": [],
+          "kind": "artifact",
+          "app": "abaco",
+          "path": "analysis/capacity.abaco",
+          "revision": "A",
+          "hash": ""
+        }
+      ],
+      "links": [
+        {
+          "from": "REQ-002",
+          "to": "REQ-001",
+          "kind": "derives_from"
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-002",
+          "kind": "contains",
+          "quantity": 1.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-003",
+          "kind": "contains",
+          "quantity": 1.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-004",
+          "kind": "contains",
+          "quantity": 1.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-005",
+          "kind": "contains",
+          "quantity": 1.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-006",
+          "kind": "contains",
+          "quantity": 1.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-008",
+          "kind": "contains",
+          "quantity": 1.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "PRT-007",
+          "kind": "contains",
+          "quantity": 8.0
+        },
+        {
+          "from": "PRT-001",
+          "to": "REQ-003",
+          "kind": "satisfies"
+        },
+        {
+          "from": "PRT-003",
+          "to": "REQ-002",
+          "kind": "satisfies"
+        },
+        {
+          "from": "PRT-004",
+          "to": "REQ-001",
+          "kind": "satisfies"
+        },
+        {
+          "from": "PRT-006",
+          "to": "REQ-005",
+          "kind": "satisfies"
+        },
+        {
+          "from": "PRT-002",
+          "to": "REQ-004",
+          "kind": "satisfies"
+        },
+        {
+          "from": "VER-001",
+          "to": "REQ-001",
+          "kind": "verifies"
+        },
+        {
+          "from": "VER-002",
+          "to": "REQ-003",
+          "kind": "verifies"
+        },
+        {
+          "from": "VER-003",
+          "to": "REQ-005",
+          "kind": "verifies"
+        },
+        {
+          "from": "VER-004",
+          "to": "REQ-002",
+          "kind": "verifies"
+        },
+        {
+          "from": "PRT-005",
+          "to": "RSK-001",
+          "kind": "mitigates"
+        },
+        {
+          "from": "PRT-006",
+          "to": "RSK-003",
+          "kind": "mitigates"
+        },
+        {
+          "from": "PRT-002",
+          "to": "ART-001",
+          "kind": "references"
+        },
+        {
+          "from": "PRT-002",
+          "to": "ART-002",
+          "kind": "references"
+        },
+        {
+          "from": "PRT-005",
+          "to": "ART-003",
+          "kind": "references"
+        },
+        {
+          "from": "VER-004",
+          "to": "ART-004",
+          "kind": "references"
+        }
+      ]
+    }
+  ]
+}

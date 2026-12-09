@@ -1,0 +1,47 @@
+[package]
+name = "nexo-app"
+description = "Nexo's desktop app, drawn in the Nodalia Design Language."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+name = "nexo_app"
+path = "src/lib.rs"
+
+# Not `nexo`: that name is the headless command line.
+[[bin]]
+name = "nexo-app"
+path = "src/main.rs"
+
+[dependencies]
+nexo-core = { path = "../../crates/nexo-core" }
+nexo-analysis = { path = "../../crates/nexo-analysis" }
+eframe.workspace = true
+egui.workspace = true
+nodalia-open.workspace = true
+nodalia-theme.workspace = true
+nodalia-update.workspace = true
+png = "0.18"
+serde.workspace = true
+serde_json.workspace = true
+directories = "6"
+pollster = "0.4"
+rfd = "0.17"
+sys-locale = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The global menu in the desktop's top bar (src/linux_menu.rs): the shared exporter from nodalia-design.
+nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

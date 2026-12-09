@@ -1,0 +1,21 @@
+[package]
+name = "nexo-analysis"
+description = "What a Nexo project says about itself: coverage, impact, bills of materials, FMEA, baselines and gates."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+nexo-core = { path = "../nexo-core" }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
