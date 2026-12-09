@@ -51,7 +51,7 @@ impl State {
 
     /// The states an item in this state may move to. A released item can be reopened for review
     /// (the comparison with the baselines then shows whether a change authorised it) or retired.
-    pub fn next(self) -> &'static [State] {
+    pub fn transitions(self) -> &'static [State] {
         match self {
             State::Draft => &[State::InReview, State::Obsolete],
             State::InReview => &[State::Draft, State::Released, State::Obsolete],
@@ -61,7 +61,7 @@ impl State {
     }
 
     pub fn can_go(self, to: State) -> bool {
-        self.next().contains(&to)
+        self.transitions().contains(&to)
     }
 }
 
@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn the_graph_has_no_dead_ends_and_no_self_loops() {
         for s in State::ALL {
-            assert!(!s.next().is_empty(), "{s}");
+            assert!(!s.transitions().is_empty(), "{s}");
             assert!(!s.can_go(s), "{s} to itself");
             assert_eq!(State::from_key(s.key()), Some(s));
         }

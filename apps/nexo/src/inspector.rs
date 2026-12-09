@@ -562,7 +562,7 @@ fn lifecycle(ui: &mut Ui, look: &Look, item: &Item, doc: &Open, asked: &mut Aske
     ui.add_space(2.0);
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = egui::vec2(4.0, 4.0);
-        for to in item.state.next() {
+        for to in item.state.transitions() {
             let label = match to {
                 State::Draft => tr("Back to draft"),
                 State::InReview => tr("Send to review"),
