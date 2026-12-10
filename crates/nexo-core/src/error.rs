@@ -13,6 +13,8 @@ pub enum Error {
     Duplicate(String),
     #[error("there is no item {0}")]
     NoItem(String),
+    #[error("{item} is not a {expected}")]
+    WrongKind { item: String, expected: Kind },
     #[error("there is no change {0}")]
     NoChange(String),
     #[error("there is no baseline {0}")]

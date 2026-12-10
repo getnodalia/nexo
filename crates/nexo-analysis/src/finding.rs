@@ -73,6 +73,10 @@ rules! {
     RequirementNotVerified, "requirement_not_verified", Warning, "{} has no verification.";
     VerificationPending, "verification_pending", Info, "{} is still waiting for its verification result.";
     VerificationFailed, "verification_failed", Error, "The verification {} failed.";
+    EvidenceViolatesTarget, "evidence_violates_target", Error, "The latest evidence of {} violates the target of {}.";
+    EvidenceNotComparable, "evidence_not_comparable", Warning, "The latest evidence of {} cannot be compared with the target of {}: it is about another quantity or in other units.";
+    EvidenceCautioned, "evidence_cautioned", Warning, "The latest evidence of {} carries cautions from the tool that produced it.";
+    PassWithoutEvidence, "pass_without_evidence", Warning, "{} is marked as passed, but {} sets a target and no evidence is recorded.";
     RiskUnmitigated, "risk_unmitigated", Warning, "The risk {} is high and has neither an action nor a mitigation.";
     RiskStillHigh, "risk_still_high", Warning, "The risk {} is still high after its action.";
     ChangeOpen, "change_open", Warning, "The change {} is not implemented yet.";

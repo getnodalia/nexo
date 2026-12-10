@@ -22,6 +22,7 @@ pub mod baseline;
 pub mod bom;
 pub mod check;
 pub mod coverage;
+pub mod evidence;
 pub mod export;
 pub mod finding;
 pub mod fmea;

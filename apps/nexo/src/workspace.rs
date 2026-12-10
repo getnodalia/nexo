@@ -574,6 +574,9 @@ pub fn describe(error: &Error) -> String {
             &[&v.to_string()],
         ),
         Error::Parse(why) => trf("The file is not valid: {}", &[why]),
+        Error::WrongKind { item, expected } => {
+            trf("{} is not a {}.", &[item, tr(expected.label())])
+        }
         Error::Io(why) => why.clone(),
     }
 }

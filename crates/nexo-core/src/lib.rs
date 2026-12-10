@@ -32,8 +32,8 @@ pub mod project;
 pub use error::Error;
 pub use id::Id;
 pub use item::{
-    App, Artifact, Class, Data, Item, Kind, Method, Outcome, Part, Priority, Rating, Requirement,
-    Risk, Sourcing, Verification,
+    App, Artifact, Class, Cmp, Data, Evidence, Item, Kind, Method, Outcome, Part, Priority, Rating,
+    Requirement, Risk, Sourcing, Target, Verification,
 };
 pub use lifecycle::{Blocker, State};
 pub use link::{Link, LinkKind};

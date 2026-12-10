@@ -1929,10 +1929,12 @@ name = "nexo-analysis"
 version = "0.1.0-dev"
 dependencies = [
  "nexo-core",
+ "nodalia-trace",
  "proptest",
  "serde",
  "serde_json",
  "sha2",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -1965,6 +1967,7 @@ version = "0.1.0-dev"
 dependencies = [
  "nexo-analysis",
  "nexo-core",
+ "nodalia-trace",
  "serde",
  "serde_json",
 ]
@@ -2006,6 +2009,16 @@ version = "0.1.0-alpha.1"
 source = "git+https://github.com/getnodalia/nodalia-design?rev=20056d6e9b2b0b2f548ed3f1a63aa816f820a668#20056d6e9b2b0b2f548ed3f1a63aa816f820a668"
 dependencies = [
  "egui",
+]
+
+[[package]]
+name = "nodalia-trace"
+version = "0.24.0"
+source = "git+https://github.com/getnodalia/abaco?rev=ac8df802757b50a9abeabf6b0836a7cc23d7535f#ac8df802757b50a9abeabf6b0836a7cc23d7535f"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]

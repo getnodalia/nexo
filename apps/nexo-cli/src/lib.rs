@@ -42,6 +42,11 @@ changing
   change <file> <title> <reason> <ID>...
   change-state <file> <CHANGE-ID> <proposed|approved|implemented|rejected>
   baseline <file> <name> [--at DATE]
+  target <file> <REQ-ID> --quantity NAME (--at-most|--at-least) LIMIT [--unit UNIT]   set the measurable limit (--clear removes it)
+  evidence add <file> <VER-ID> --trace trace.json --quantity SYMBOL [--app abaco] [--at DATE] [--apply]
+                                     record an output of a calculation trace as evidence; --apply sets the outcome
+  evidence list <file> [VER-ID] [--json]   the recorded results and what each says about its target
+  evidence check <file> [--json]     results whose file changed or vanished since they were recorded (exit 1)
 
 Files are only written by the commands under \"changing\", atomically.
 ";
@@ -157,6 +162,8 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Done {
         "change" => change(rest, out),
         "change-state" => change_state(rest, out),
         "baseline" => baseline(rest, out),
+        "target" => target(rest, out),
+        "evidence" => evidence(rest, out),
         other => usage(format!("unknown command `{other}`")),
     }
 }
@@ -548,6 +555,240 @@ fn state(rest: &[String], out: &mut dyn Write) -> Done {
     )
 }
 
+fn target(rest: &[String], out: &mut dyn Write) -> Done {
+    let a = Args::parse(rest, &["quantity", "at-most", "at-least", "unit"]);
+    a.unknown(&["quantity", "at-most", "at-least", "unit", "clear"])?;
+    let Some(id) = a.pos.get(1) else {
+        return usage("target needs a requirement identifier");
+    };
+    if a.flag("clear") {
+        return edit(
+            &a,
+            |p| {
+                p.set_target(id, None)
+                    .map(|()| format!("{id} has no target"))
+            },
+            out,
+        );
+    }
+    let number = |name: &str| -> Result<Option<f64>, Fail> {
+        a.value(name)
+            .map(|v| {
+                v.parse::<f64>()
+                    .ok()
+                    .filter(|n| n.is_finite())
+                    .ok_or_else(|| Fail::Usage(format!("`{v}` is not a number")))
+            })
+            .transpose()
+    };
+    let (cmp, limit) = match (number("at-most")?, number("at-least")?) {
+        (Some(l), None) => (nexo_core::Cmp::AtMost, l),
+        (None, Some(l)) => (nexo_core::Cmp::AtLeast, l),
+        _ => return usage("give exactly one of --at-most and --at-least"),
+    };
+    let Some(quantity) = a.value("quantity").map(str::trim).filter(|q| !q.is_empty()) else {
+        return usage("target needs --quantity");
+    };
+    let target = nexo_core::Target {
+        quantity: quantity.to_owned(),
+        cmp,
+        limit,
+        unit: a.value("unit").unwrap_or("").trim().to_owned(),
+    };
+    edit(
+        &a,
+        |p| {
+            p.set_target(id, Some(target)).map(|()| {
+                format!(
+                    "{id}: {quantity} {} {limit} {}",
+                    cmp.label(),
+                    a.value("unit").unwrap_or("")
+                )
+            })
+        },
+        out,
+    )
+}
+
+fn evidence(rest: &[String], out: &mut dyn Write) -> Done {
+    let Some((sub, rest)) = rest.split_first() else {
+        return usage("evidence needs add, list or check");
+    };
+    match sub.as_str() {
+        "add" => evidence_add(rest, out),
+        "list" => evidence_list(rest, out),
+        "check" => evidence_check(rest, out),
+        other => usage(format!("unknown evidence command `{other}`")),
+    }
+}
+
+fn evidence_add(rest: &[String], out: &mut dyn Write) -> Done {
+    let known = ["trace", "quantity", "app", "at", "apply"];
+    let a = Args::parse(rest, &["trace", "quantity", "app", "at"]);
+    a.unknown(&known)?;
+    let path = file(&a, 0)?;
+    let Some(ver) = a.pos.get(1) else {
+        return usage("evidence add needs a verification identifier");
+    };
+    let (Some(trace), Some(symbol)) = (a.value("trace"), a.value("quantity")) else {
+        return usage("evidence add needs --trace and --quantity");
+    };
+    let text = std::fs::read_to_string(trace).map_err(|e| Fail::Other(format!("{trace}: {e}")))?;
+    let mut ev = analysis::evidence::from_trace(&text, symbol)?;
+    ev.at = a.value("at").map_or_else(today, str::to_owned);
+    ev.app = match a.value("app") {
+        None => nexo_core::App::Abaco,
+        Some(k) => nexo_core::App::ALL
+            .iter()
+            .copied()
+            .find(|x| x.key() == k)
+            .ok_or_else(|| Fail::Usage(format!("`{k}` is not an app")))?,
+    };
+    // The trace is stored relative to the project's folder when it lies under it.
+    let base = path.parent().unwrap_or(Path::new("."));
+    let trace_path = Path::new(trace);
+    ev.hash = analysis::artifacts::hash_file(trace_path)
+        .map_err(|e| Fail::Other(format!("{trace}: {e}")))?;
+    ev.file = trace_path
+        .canonicalize()
+        .ok()
+        .zip(base.canonicalize().ok())
+        .and_then(|(t, b)| {
+            t.strip_prefix(b)
+                .ok()
+                .map(|r| r.to_string_lossy().into_owned())
+        })
+        .unwrap_or_else(|| trace.to_owned());
+    let mut project = load(&path)?;
+    project.add_evidence(ver, ev.clone())?;
+    let verdicts = analysis::evidence::verdicts(&project);
+    let mut said = false;
+    let mut conclusive: Option<bool> = None;
+    for v in verdicts.iter().filter(|v| &v.verification == ver) {
+        writeln!(
+            out,
+            "{}: {} {} {}{}",
+            v.requirement,
+            ev.quantity,
+            ev.value,
+            v.judgement.label(),
+            if v.cautioned {
+                " (the tool asks to verify it)"
+            } else {
+                ""
+            }
+        )?;
+        said = true;
+        let this = match v.judgement {
+            analysis::evidence::Judgement::Meets => Some(true),
+            analysis::evidence::Judgement::Violates => Some(false),
+            _ => None,
+        };
+        conclusive = match (conclusive, this) {
+            (Some(false), _) | (_, Some(false)) => Some(false),
+            (_, None) => None,
+            (_, Some(true)) => conclusive.or(Some(true)),
+        };
+    }
+    if !said {
+        writeln!(
+            out,
+            "Recorded {} {} {}; no requirement this verification verifies has a target, so nothing was judged.",
+            ev.quantity, ev.value, ev.unit
+        )?;
+    }
+    for c in &ev.caveats {
+        writeln!(out, "caution: {c}")?;
+    }
+    if a.flag("apply") {
+        match (conclusive, ev.caveats.is_empty()) {
+            (Some(ok), true) => {
+                if let Some(item) = project.item_mut(ver) {
+                    if let nexo_core::Data::Verification(v) = &mut item.data {
+                        v.outcome = if ok {
+                            nexo_core::Outcome::Pass
+                        } else {
+                            nexo_core::Outcome::Fail
+                        };
+                        writeln!(out, "{ver} is now {}", v.outcome.label().to_lowercase())?;
+                    }
+                }
+            }
+            (_, false) => writeln!(
+                out,
+                "The outcome was left alone: the tool asks to verify the result first."
+            )?,
+            (None, _) => writeln!(
+                out,
+                "The outcome was left alone: the result cannot be compared with a target."
+            )?,
+        }
+    }
+    project.write(&path)?;
+    Ok(0)
+}
+
+fn evidence_list(rest: &[String], out: &mut dyn Write) -> Done {
+    let a = Args::parse(rest, &[]);
+    a.unknown(&["json"])?;
+    let project = load(&file(&a, 0)?)?;
+    let only = a.pos.get(1).map(String::as_str);
+    let verdicts = analysis::evidence::verdicts(&project);
+    if a.flag("json") {
+        return json(out, &verdicts).map(|()| 0);
+    }
+    for item in &project.items {
+        let Some(v) = item.verification() else {
+            continue;
+        };
+        if only.is_some_and(|o| o != item.id.as_str()) {
+            continue;
+        }
+        for (n, e) in v.runs.iter().enumerate() {
+            let latest = n + 1 == v.runs.len();
+            let verdict = verdicts
+                .iter()
+                .filter(|d| d.verification == item.id.as_str() && latest)
+                .map(|d| format!(" -> {} {}", d.requirement, d.judgement.label()))
+                .collect::<String>();
+            writeln!(
+                out,
+                "{} #{}: {} = {} {} [{}; {}; {}]{}",
+                item.id, n, e.quantity, e.value, e.unit, e.provenance, e.tool, e.at, verdict
+            )?;
+        }
+    }
+    Ok(0)
+}
+
+fn evidence_check(rest: &[String], out: &mut dyn Write) -> Done {
+    let a = Args::parse(rest, &[]);
+    a.unknown(&["json"])?;
+    let path = file(&a, 0)?;
+    let project = load(&path)?;
+    let base = path.parent().unwrap_or(Path::new("."));
+    let reports = analysis::evidence::check_files(&project, base);
+    let stale = |r: &analysis::evidence::RunReport| {
+        r.latest
+            && matches!(
+                r.freshness,
+                analysis::evidence::Freshness::Changed | analysis::evidence::Freshness::Missing
+            )
+    };
+    if a.flag("json") {
+        json(out, &reports)?;
+    } else {
+        for r in reports.iter().filter(|r| stale(r)) {
+            writeln!(
+                out,
+                "{} #{}: {:?} ({})",
+                r.verification, r.run, r.freshness, r.file
+            )?;
+        }
+    }
+    Ok(i32::from(reports.iter().any(stale)))
+}
+
 fn change(rest: &[String], out: &mut dyn Write) -> Done {
     let a = Args::parse(rest, &[]);
     let (Some(title), Some(reason)) = (a.pos.get(1), a.pos.get(2)) else {
@@ -643,6 +884,169 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let _ = std::fs::create_dir_all(&dir);
         dir.join("p.nexo")
+    }
+
+    /// Requirement -> result from another tool -> evidence -> judged outcome, and what happens
+    /// when the result file changes afterwards.
+    #[test]
+    fn a_result_from_another_tool_becomes_judged_evidence_and_goes_stale_when_it_changes() {
+        use nodalia_trace::{Provenance, Quantity, Step, Trace};
+        let f = temp("flow");
+        let dir = f.parent().unwrap().to_path_buf();
+        let p = f.to_string_lossy().into_owned();
+        let trace_path = dir.join("bracket-stress.json");
+        let write_trace = |sigma: f64| {
+            let mut t = Trace::new("abaco", "0.24.0");
+            t.record(
+                Step::new("s1", Provenance::Analytic, "Bending stress")
+                    .formula("mechanics.beam.bending_stress")
+                    .output("sigma", Quantity::new(sigma, "Pa")),
+            )
+            .unwrap();
+            std::fs::write(&trace_path, t.to_json().unwrap()).unwrap();
+        };
+        let tp = trace_path.to_string_lossy().into_owned();
+        assert_eq!(run_args(&["new", &p]).0, 0);
+        assert_eq!(run_args(&["add", &p, "requirement", "Bracket stress"]).0, 0);
+        assert_eq!(
+            run_args(&["add", &p, "verification", "Stress by hand calc"]).0,
+            0
+        );
+        assert_eq!(
+            run_args(&["link", &p, "VER-001", "verifies", "REQ-001"]).0,
+            0
+        );
+        // A target needs exactly one direction and a number.
+        assert_eq!(
+            run_args(&["target", &p, "REQ-001", "--quantity", "sigma"]).0,
+            2
+        );
+        assert_eq!(
+            run_args(&[
+                "target",
+                &p,
+                "REQ-001",
+                "--quantity",
+                "sigma",
+                "--at-most",
+                "nan"
+            ])
+            .0,
+            2
+        );
+        let target = [
+            "target",
+            &p,
+            "REQ-001",
+            "--quantity",
+            "sigma",
+            "--at-most",
+            "1e8",
+            "--unit",
+            "Pa",
+        ];
+        assert_eq!(run_args(&target).0, 0);
+
+        write_trace(1.2e8);
+        let add = [
+            "evidence",
+            "add",
+            &p,
+            "VER-001",
+            "--trace",
+            &tp,
+            "--quantity",
+            "sigma",
+            "--apply",
+            "--at",
+            "2026-12-10",
+        ];
+        let (code, text, err) = run_args(&add);
+        assert_eq!(code, 0, "{err}");
+        assert!(text.contains("violates the target"), "{text}");
+        assert!(text.contains("VER-001 is now fail"), "{text}");
+        assert_eq!(
+            run_args(&["check", &p]).0,
+            1,
+            "a violated target is an error"
+        );
+
+        write_trace(8.0e7);
+        let (code, text, _) = run_args(&add);
+        assert_eq!(code, 0);
+        assert!(text.contains("meets the target"), "{text}");
+        assert!(text.contains("VER-001 is now pass"), "{text}");
+        let (_, text, _) = run_args(&["evidence", "list", &p]);
+        assert!(text.contains("sigma = 80000000 Pa"), "{text}");
+        assert_eq!(run_args(&["evidence", "check", &p]).0, 0);
+
+        // The analysis is redone with other numbers: the recorded evidence is stale.
+        write_trace(9.0e7);
+        let (code, text, _) = run_args(&["evidence", "check", &p]);
+        assert_eq!(code, 1);
+        assert!(text.contains("Changed"), "{text}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn evidence_without_a_target_is_recorded_but_never_judged_or_applied() {
+        use nodalia_trace::{Provenance, Quantity, Step, Trace};
+        let f = temp("notarget");
+        let dir = f.parent().unwrap().to_path_buf();
+        let p = f.to_string_lossy().into_owned();
+        let mut t = Trace::new("abaco", "0.24.0");
+        t.record(Step::new("s1", Provenance::Analytic, "m").output("m", Quantity::new(2.0, "kg")))
+            .unwrap();
+        let tp = dir.join("t.json");
+        std::fs::write(&tp, t.to_json().unwrap()).unwrap();
+        let tp = tp.to_string_lossy().into_owned();
+        assert_eq!(run_args(&["new", &p]).0, 0);
+        assert_eq!(run_args(&["add", &p, "verification", "v"]).0, 0);
+        let (code, text, _) = run_args(&[
+            "evidence",
+            "add",
+            &p,
+            "VER-001",
+            "--trace",
+            &tp,
+            "--quantity",
+            "m",
+            "--apply",
+        ]);
+        assert_eq!(code, 0);
+        assert!(text.contains("nothing was judged"), "{text}");
+        assert!(text.contains("left alone"), "{text}");
+        let (_, text, _) = run_args(&["evidence", "list", &p, "VER-001"]);
+        assert!(text.contains("m = 2 kg"), "{text}");
+        assert_eq!(
+            run_args(&[
+                "evidence",
+                "add",
+                &p,
+                "VER-001",
+                "--trace",
+                &tp,
+                "--quantity",
+                "nope"
+            ])
+            .0,
+            2
+        );
+        assert_eq!(
+            run_args(&[
+                "evidence",
+                "add",
+                &p,
+                "NOPE-9",
+                "--trace",
+                &tp,
+                "--quantity",
+                "m"
+            ])
+            .0,
+            2
+        );
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

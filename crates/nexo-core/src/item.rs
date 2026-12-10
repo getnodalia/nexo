@@ -178,6 +178,67 @@ pub struct Requirement {
     /// How it is meant to be verified.
     pub method: Method,
     pub rationale: String,
+    /// The measurable limit the requirement sets, when it sets one, so evidence can be judged
+    /// against it instead of being read by eye.
+    pub target: Option<Target>,
+}
+
+/// Which side of a limit a value must stay on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Cmp {
+    AtMost,
+    AtLeast,
+}
+
+impl Cmp {
+    pub fn key(self) -> &'static str {
+        match self {
+            Cmp::AtMost => "at_most",
+            Cmp::AtLeast => "at_least",
+        }
+    }
+    pub fn label(self) -> &'static str {
+        match self {
+            Cmp::AtMost => "at most",
+            Cmp::AtLeast => "at least",
+        }
+    }
+}
+
+/// A quantity with a limit and its unit. Units are compared as written, never converted: a
+/// result in other units is reported as a mismatch rather than reinterpreted.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Target {
+    /// The name the evidence calls the quantity by (`sigma_max`).
+    pub quantity: String,
+    pub cmp: Cmp,
+    pub limit: f64,
+    /// Unit expression, empty for a dimensionless quantity.
+    pub unit: String,
+}
+
+/// One result brought into the project as evidence: what was computed or measured, by which
+/// tool, from which file (with its checksum, so a later change to the file is noticed).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Evidence {
+    /// When it was recorded, as the caller wrote it.
+    pub at: String,
+    pub app: App,
+    /// The tool and its version, as the result's own record names them (`abaco 0.24.0`).
+    pub tool: String,
+    /// How the number was obtained: `analytic`, `numerical`, `empirical`, `experimental`.
+    pub provenance: String,
+    /// The file the result came from, relative to the `.nexo` file or absolute.
+    pub file: String,
+    /// The file's checksum when it was recorded.
+    pub hash: String,
+    pub quantity: String,
+    pub value: f64,
+    pub unit: String,
+    /// What the tool itself said must be checked before the number is relied on.
+    pub caveats: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -247,6 +308,8 @@ pub struct Verification {
     pub outcome: Outcome,
     /// Where the result is: a report, a log, a file.
     pub evidence: String,
+    /// Results brought in from other tools, oldest first.
+    pub runs: Vec<Evidence>,
 }
 
 /// Severity, occurrence and detection, each from 1 (best) to 10 (worst).
@@ -436,14 +499,46 @@ impl Item {
             clamp(tag, MAX_TAG);
         }
         match &mut self.data {
-            Data::Requirement(r) => clamp(&mut r.rationale, MAX_TEXT),
+            Data::Requirement(r) => {
+                clamp(&mut r.rationale, MAX_TEXT);
+                r.target = r
+                    .target
+                    .take()
+                    .filter(|t| t.limit.is_finite())
+                    .map(|mut t| {
+                        clamp(&mut t.quantity, MAX_TITLE);
+                        clamp(&mut t.unit, MAX_TITLE);
+                        t
+                    });
+            }
             Data::Part(p) => {
                 clamp(&mut p.number, MAX_TITLE);
                 clamp(&mut p.revision, MAX_TITLE);
                 p.mass_kg = p.mass_kg.filter(|m| m.is_finite() && *m >= 0.0);
                 p.unit_cost = p.unit_cost.filter(|m| m.is_finite() && *m >= 0.0);
             }
-            Data::Verification(v) => clamp(&mut v.evidence, MAX_TEXT),
+            Data::Verification(v) => {
+                clamp(&mut v.evidence, MAX_TEXT);
+                v.runs.retain(|e| e.value.is_finite());
+                v.runs.truncate(crate::limits::MAX_RUNS);
+                for e in &mut v.runs {
+                    for text in [
+                        &mut e.at,
+                        &mut e.tool,
+                        &mut e.provenance,
+                        &mut e.hash,
+                        &mut e.quantity,
+                        &mut e.unit,
+                    ] {
+                        clamp(text, MAX_TITLE);
+                    }
+                    clamp(&mut e.file, MAX_TEXT);
+                    e.caveats.truncate(crate::limits::MAX_CAVEATS);
+                    for c in &mut e.caveats {
+                        clamp(c, MAX_TEXT);
+                    }
+                }
+            }
             Data::Risk(r) => {
                 for text in [
                     &mut r.function,

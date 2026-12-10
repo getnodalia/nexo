@@ -6,9 +6,9 @@ use std::collections::HashSet;
 
 use crate::error::Error;
 use crate::id::Id;
-use crate::item::{Data, Item, Kind};
+use crate::item::{Data, Evidence, Item, Kind, Target};
 use crate::lifecycle::{release_blockers, State};
-use crate::limits::{clamp, MAX_BASELINES, MAX_CHANGES, MAX_ITEMS, MAX_LINKS, MAX_TITLE};
+use crate::limits::{clamp, MAX_BASELINES, MAX_CHANGES, MAX_ITEMS, MAX_LINKS, MAX_RUNS, MAX_TITLE};
 use crate::link::{Link, LinkKind};
 use crate::project::{Baseline, Change, ChangeState, Project};
 
@@ -68,6 +68,51 @@ impl Project {
         }
         item.clamp();
         self.items.push(item);
+        Ok(())
+    }
+
+    /// Set or clear the measurable target of a requirement.
+    pub fn set_target(&mut self, requirement: &str, target: Option<Target>) -> Result<(), Error> {
+        if target.as_ref().is_some_and(|t| !t.limit.is_finite()) {
+            return Err(Error::BadQuantity(f64::NAN));
+        }
+        let item = self
+            .item_mut(requirement)
+            .ok_or_else(|| Error::NoItem(requirement.to_owned()))?;
+        let Data::Requirement(r) = &mut item.data else {
+            return Err(Error::WrongKind {
+                item: requirement.to_owned(),
+                expected: Kind::Requirement,
+            });
+        };
+        r.target = target;
+        item.clamp();
+        Ok(())
+    }
+
+    /// Append a result to the evidence of a verification. A number that is not finite is
+    /// refused, and a verification keeps at most [`MAX_RUNS`] runs.
+    pub fn add_evidence(&mut self, verification: &str, evidence: Evidence) -> Result<(), Error> {
+        if !evidence.value.is_finite() {
+            return Err(Error::BadQuantity(evidence.value));
+        }
+        let item = self
+            .item_mut(verification)
+            .ok_or_else(|| Error::NoItem(verification.to_owned()))?;
+        let Data::Verification(v) = &mut item.data else {
+            return Err(Error::WrongKind {
+                item: verification.to_owned(),
+                expected: Kind::Verification,
+            });
+        };
+        if v.runs.len() >= MAX_RUNS {
+            return Err(Error::TooMany {
+                what: "evidence runs",
+                max: MAX_RUNS,
+            });
+        }
+        v.runs.push(evidence);
+        item.clamp();
         Ok(())
     }
 

@@ -12,7 +12,9 @@ authors.workspace = true
 nexo-core = { path = "../nexo-core" }
 serde.workspace = true
 serde_json.workspace = true
+nodalia-trace.workspace = true
 sha2 = "0.10"
+thiserror.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
