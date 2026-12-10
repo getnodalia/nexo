@@ -14,6 +14,9 @@ nexo-analysis = { path = "../../crates/nexo-analysis" }
 serde.workspace = true
 serde_json.workspace = true
 
+[dev-dependencies]
+nodalia-trace.workspace = true
+
 [lints]
 workspace = true
 

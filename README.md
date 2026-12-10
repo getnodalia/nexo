@@ -117,7 +117,9 @@ cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked --
 
 `nexo` runs the same engines without the interface, for scripts and CI: `check`, `gate`,
 `coverage`, `trace`, `bom`, `fmea`, `diff`, `artifacts` and `list` read a project; `new`, `add`,
-`link`, `state`, `change`, `change-state` and `baseline` change one. Tables come as text, CSV or
+`link`, `state`, `change`, `change-state`, `baseline` and `target` change one. `evidence add` records an
+output of a calculation trace (the contract Ábaco writes) as the result of a verification and
+judges it against the requirement's target; `evidence check` reports results whose file changed. Tables come as text, CSV or
 JSON, and `check` and `gate` set the exit code.
 
 ```console

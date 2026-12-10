@@ -21,6 +21,9 @@ pub const MAX_TEXT: usize = 20_000;
 /// Most tags on an item, and longest tag.
 pub const MAX_TAGS: usize = 32;
 pub const MAX_TAG: usize = 48;
+/// Most evidence runs one verification keeps, and most cautions one run keeps.
+pub const MAX_RUNS: usize = 500;
+pub const MAX_CAVEATS: usize = 32;
 /// Deepest nesting walked in a hierarchy (derived requirements, assemblies).
 pub const MAX_DEPTH: usize = 64;
 /// Most lines an indented bill of materials may have once quantities are multiplied out.

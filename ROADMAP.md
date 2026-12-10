@@ -17,8 +17,12 @@ Spanish.
   each app's engine crate, would let a bill of materials fill its mass and cost itself.
 - **Requirement import and export.** ReqIF and CSV round trips, so requirements written elsewhere
   can come in and leave.
-- **Verification evidence.** Results with a date and a file, per verification run, instead of one
-  outcome per verification.
+- **Verification evidence, the rest.** Landed from the command line: a requirement can set a
+  measurable target and a verification records runs taken from a calculation trace
+  (`nexo evidence add --trace`), judged without converting units, with the tool's own cautions
+  and a stale check on the result file. Still missing: reading Torno, Vortia and Forja results
+  (they do not write traces yet), showing runs in the window, and evidence for non-numeric
+  results (documents, inspections).
 - **Change workflow.** Reviewers and sign-off on an engineering change, kept in the file.
 - **Reports.** A printable traceability and verification report (PDF) from the same tables.
 - **Packaging and release.** Linux, macOS and Windows packages and the automatic release

@@ -43,6 +43,7 @@ fn requirement(class: Class, priority: Priority, method: Method, rationale: &str
         priority,
         method,
         rationale: rationale.to_owned(),
+        target: None,
     })
 }
 
@@ -62,6 +63,7 @@ fn verification(method: Method, outcome: Outcome, evidence: &str) -> Data {
         method,
         outcome,
         evidence: evidence.to_owned(),
+        runs: Vec::new(),
     })
 }
 

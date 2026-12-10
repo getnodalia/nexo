@@ -8,6 +8,7 @@ use nexo_core::{Blocker, Data, Kind, LinkKind, Priority, Project, State};
 
 use crate::baseline::compare_latest;
 use crate::coverage::{coverage, Status};
+use crate::evidence::{verdicts, Judgement};
 use crate::finding::{Finding, Rule};
 use crate::fmea::is_high;
 use crate::index::Index;
@@ -261,6 +262,53 @@ fn requirements(project: &Project, index: &Index<'_>, out: &mut Vec<Finding>) {
         }
     }
     let _ = Priority::Must;
+    evidence(project, index, out);
+}
+
+/// What the recorded evidence says about the targets of the requirements.
+fn evidence(project: &Project, index: &Index<'_>, out: &mut Vec<Finding>) {
+    for v in verdicts(project) {
+        if !index.is_live(&v.verification) {
+            continue;
+        }
+        let args = [v.verification.as_str(), v.requirement.as_str()];
+        match v.judgement {
+            Judgement::Violates => out.push(Finding::new(Rule::EvidenceViolatesTarget, &args)),
+            Judgement::OtherQuantity | Judgement::OtherUnit => {
+                out.push(Finding::new(Rule::EvidenceNotComparable, &args));
+            }
+            Judgement::Meets => {}
+        }
+        if v.cautioned {
+            out.push(Finding::new(Rule::EvidenceCautioned, &[&v.verification]));
+        }
+    }
+    for item in &project.items {
+        let Some(v) = item.verification() else {
+            continue;
+        };
+        if v.outcome != nexo_core::Outcome::Pass
+            || !v.runs.is_empty()
+            || !index.is_live(item.id.as_str())
+        {
+            continue;
+        }
+        let with_target = project
+            .links_from(item.id.as_str())
+            .filter(|l| l.kind == LinkKind::Verifies)
+            .find(|l| {
+                project
+                    .item(l.to.as_str())
+                    .and_then(|r| r.requirement())
+                    .is_some_and(|r| r.target.is_some())
+            });
+        if let Some(l) = with_target {
+            out.push(Finding::new(
+                Rule::PassWithoutEvidence,
+                &[item.id.as_str(), l.to.as_str()],
+            ));
+        }
+    }
 }
 
 fn risks(project: &Project, index: &Index<'_>, out: &mut Vec<Finding>) {
