@@ -1946,6 +1946,7 @@ dependencies = [
  "egui",
  "nexo-analysis",
  "nexo-core",
+ "nodalia-arco",
  "nodalia-global-menu",
  "nodalia-open",
  "nodalia-theme",
@@ -1982,6 +1983,11 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
 ]
+
+[[package]]
+name = "nodalia-arco"
+version = "1.250.0"
+source = "git+https://github.com/getnodalia/foundation?rev=230b07dc968cd1d6dcfa50edc93f8310b3ea815a#230b07dc968cd1d6dcfa50edc93f8310b3ea815a"
 
 [[package]]
 name = "nodalia-global-menu"

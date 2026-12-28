@@ -158,7 +158,10 @@ impl App {
         let ctx = cc.egui_ctx.clone();
         let wake = ctx.clone();
         opener.set_wake(move || wake.request_repaint());
-        eng::install_fonts(&ctx);
+        let mut fonts = eng::font_definitions();
+        nodalia_arco::install!(egui, fonts, TECHNICAL);
+        ctx.set_fonts(fonts);
+        eng::apply_text_styles(&ctx);
         let (tx, rx) = channel();
         let mut app = App {
             ws: Workspace::default(),
