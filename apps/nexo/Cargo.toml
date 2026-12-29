@@ -19,7 +19,7 @@ name = "nexo-app"
 path = "src/main.rs"
 
 [dependencies]
-nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "48b31a2c56e357e1d02616ac48fe7f03220eba20", features = ["color-emoji"] }
+nodalia-arco = { git = "https://github.com/getnodalia/nodalia-design", rev = "54e1205843c1333b0d753c96141c5390c6e3bbb3", features = ["color-emoji"] }
 nexo-core = { path = "../../crates/nexo-core" }
 nexo-analysis = { path = "../../crates/nexo-analysis" }
 eframe.workspace = true
@@ -32,14 +32,14 @@ serde.workspace = true
 serde_json.workspace = true
 directories = "6"
 pollster = "0.4"
-rfd = "0.17"
+rfd = "0.18"
 sys-locale = "0.3"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # The global menu in the desktop's top bar (src/linux_menu.rs): the shared exporter from nodalia-design.
-nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "fa9f561bd22930a4f75dad023234125e4f8192ae" }
+nodalia-global-menu = { git = "https://github.com/getnodalia/nodalia-design", rev = "54e1205843c1333b0d753c96141c5390c6e3bbb3" }
 
 [dev-dependencies]
 tempfile = "3"
