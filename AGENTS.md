@@ -83,7 +83,7 @@ hamburger menu holds Preferences, Keyboard shortcuts and About; the light/dark c
 Preferences; on Linux the app menu is exported over D-Bus to the shell's global menu. About has no
 Contributors or Models tabs. What is missing is in `NODALIA_MIGRATION.md`.
 
-egui versions must match across `nodalia-theme`, `nodalia-update`, eframe and the foundation
+egui versions must match across `nodalia-theme`, `nodalia-update`, eframe and the Nodalia UI
 `[patch]`; a mismatch shows up as "multiple versions of egui" compile errors. Keep the pins on the
 same egui line as the other engineering apps.
 

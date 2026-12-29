@@ -22,6 +22,7 @@ mod chrome;
 mod inspector;
 #[cfg(target_os = "linux")]
 mod linux_menu;
+#[cfg(any(target_os = "linux", test))]
 mod menu;
 mod overlays;
 mod panels;
