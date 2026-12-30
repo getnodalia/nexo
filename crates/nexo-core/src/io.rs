@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Reading and writing `.nexo` files, which are JSON.
+//! Reading and writing `.nex` files, which are JSON.
 
 use std::io::Read;
 use std::path::Path;
@@ -11,7 +11,9 @@ use crate::limits::{
 use crate::project::{Project, FORMAT, VERSION};
 
 /// The extension of a project file.
-pub const EXTENSION: &str = "nexo";
+pub const EXTENSION: &str = "nex";
+/// What project files ended in before; those still open.
+pub const OLDER_EXTENSION: &str = "nexo";
 
 impl Project {
     /// Parse a project from text. Refuses what is not a Nexo file, what a newer Nexo wrote, and
@@ -111,7 +113,7 @@ impl Project {
         let name = path
             .file_name()
             .and_then(|n| n.to_str())
-            .unwrap_or("project.nexo");
+            .unwrap_or("project.nex");
         let tmp = path.with_file_name(format!(".{name}.tmp"));
         let result =
             std::fs::write(&tmp, text.as_bytes()).and_then(|()| std::fs::rename(&tmp, path));
@@ -137,10 +139,10 @@ mod tests {
         p.add_link(Link::new(a, r, LinkKind::Satisfies)).unwrap();
         p.capture_baseline("v1", "2026-12-09").unwrap();
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("rover.nexo");
+        let path = dir.path().join("rover.nex");
         p.write(&path).unwrap();
         assert_eq!(Project::read(&path).unwrap(), p);
-        assert!(!dir.path().join(".rover.nexo.tmp").exists());
+        assert!(!dir.path().join(".rover.nex.tmp").exists());
     }
 
     #[test]
@@ -169,12 +171,12 @@ mod tests {
     #[test]
     fn a_file_over_the_size_limit_is_not_read() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("big.nexo");
+        let path = dir.path().join("big.nex");
         let file = std::fs::File::create(&path).unwrap();
         file.set_len(MAX_FILE_BYTES + 1).unwrap();
         assert!(matches!(Project::read(&path), Err(Error::TooBig { .. })));
         assert!(matches!(
-            Project::read(&dir.path().join("none.nexo")),
+            Project::read(&dir.path().join("none.nex")),
             Err(Error::Io(_))
         ));
     }
@@ -203,5 +205,15 @@ mod tests {
     fn a_hostile_nesting_depth_is_an_error_not_a_stack_overflow() {
         let deep = format!("{}{}", "[".repeat(100_000), "]".repeat(100_000));
         assert!(matches!(Project::from_json(&deep), Err(Error::Parse(_))));
+    }
+
+    #[test]
+    fn a_project_saved_under_the_older_extension_still_opens() {
+        let p = Project::new("Rover");
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join(format!("rover.{OLDER_EXTENSION}"));
+        p.write(&path).unwrap();
+        assert_eq!(EXTENSION, "nex");
+        assert_eq!(Project::read(&path).unwrap(), p);
     }
 }

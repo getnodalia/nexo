@@ -48,7 +48,7 @@ pub struct Report {
     pub hash: Option<String>,
 }
 
-/// The file `path` names, relative to `base` (the folder of the `.nexo` file) unless it is
+/// The file `path` names, relative to `base` (the folder of the `.nex` file) unless it is
 /// absolute. An empty path has no file.
 pub fn resolve(base: &Path, path: &str) -> Option<PathBuf> {
     let path = path.trim();

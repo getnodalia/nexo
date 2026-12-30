@@ -332,7 +332,10 @@ impl App {
                 let picked = pollster::block_on(
                     rfd::AsyncFileDialog::new()
                         .set_title(title)
-                        .add_filter(filter, &[nexo_core::io::EXTENSION])
+                        .add_filter(
+                            filter,
+                            &[nexo_core::io::EXTENSION, nexo_core::io::OLDER_EXTENSION],
+                        )
                         .pick_file(),
                 )
                 .map(|f| f.path().to_path_buf());

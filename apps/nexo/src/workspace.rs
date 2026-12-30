@@ -812,7 +812,7 @@ mod tests {
     #[test]
     fn the_workspace_keeps_one_tab_per_file_and_closes_sensibly() {
         let mut ws = Workspace::default();
-        let p = PathBuf::from("/tmp/a.nexo");
+        let p = PathBuf::from("/tmp/a.nex");
         let a = ws.open(Project::new("a"), Some(p.clone()));
         let b = ws.open(Project::new("b"), None);
         assert_ne!(a, b);
@@ -825,6 +825,6 @@ mod tests {
         assert_eq!(ws.active_index(), Some(0));
         ws.close(0);
         assert_eq!(ws.active_index(), None);
-        assert_eq!(file_name(Path::new("/x/y/z.nexo")), "z.nexo");
+        assert_eq!(file_name(Path::new("/x/y/z.nex")), "z.nex");
     }
 }

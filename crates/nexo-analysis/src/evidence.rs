@@ -183,7 +183,7 @@ pub struct RunReport {
 }
 
 /// Compare the file of every run with its recorded checksum. `base` is the folder of the
-/// `.nexo` file. Every run is reported; `latest` marks the one that counts.
+/// `.nex` file. Every run is reported; `latest` marks the one that counts.
 pub fn check_files(project: &Project, base: &Path) -> Vec<RunReport> {
     let mut out = Vec::new();
     for item in &project.items {

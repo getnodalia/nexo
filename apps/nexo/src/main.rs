@@ -45,7 +45,7 @@ fn main() -> ExitCode {
             }
             "--help" | "-h" => {
                 println!(
-                    "Usage: nexo-app [FILE.nexo]...\n\nNEXO_CONFIG_DIR=<folder> keeps the preferences in <folder>."
+                    "Usage: nexo-app [FILE.nex]...\n\nNEXO_CONFIG_DIR=<folder> keeps the preferences in <folder>."
                 );
                 return ExitCode::SUCCESS;
             }

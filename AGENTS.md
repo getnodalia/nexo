@@ -24,7 +24,7 @@ are never described as existing.
 
 | Path | Responsibility |
 |---|---|
-| `crates/nexo-core` | The model: items, typed links, engineering changes, baselines, the life-cycle states, edits that keep the rules, the `.nexo` file (plain JSON, capped and validated). No analysis, no UI |
+| `crates/nexo-core` | The model: items, typed links, engineering changes, baselines, the life-cycle states, edits that keep the rules, the `.nex` file (plain JSON, capped and validated). No analysis, no UI |
 | `crates/nexo-analysis` | What the model says: the checks, coverage and the verification matrix, traceability and impact, bills of materials, the risk table, the release gate, baseline comparison, checksums of linked files, CSV export, the sample project |
 | `apps/nexo-cli` | Headless `nexo` command: `check`, `gate`, `coverage`, `trace`, `bom`, `fmea`, `diff`, `artifacts`, `list`, and the commands that change a project |
 | `apps/nexo` | The egui app (`nexo-app`): a library of testable logic (workspace and documents, settings, i18n, commands) and the windows in the binary |
@@ -37,8 +37,8 @@ belongs in an engine crate, not in the app.
 
 ```bash
 cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked   # the CI gate
-cargo run -p nexo-cli -- new /tmp/scooter.nexo --sample && cargo run -p nexo-cli -- check /tmp/scooter.nexo   # headless
-cargo run -p nexo-app -- /tmp/scooter.nexo                                                                      # the app
+cargo run -p nexo-cli -- new /tmp/scooter.nex --sample && cargo run -p nexo-cli -- check /tmp/scooter.nex   # headless
+cargo run -p nexo-app -- /tmp/scooter.nex                                                                      # the app
 ```
 
 Linux needs `libxkbcommon-x11-0` and `libegl1` at run time to run the app. Tests need no display,

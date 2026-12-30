@@ -141,7 +141,7 @@ mod tests {
             show_results: false,
             ..Settings::default()
         };
-        s.remember(Path::new("/tmp/a.nexo"));
+        s.remember(Path::new("/tmp/a.nex"));
         s.write(&path).unwrap();
         assert_eq!(Settings::read(&path).unwrap(), s);
         assert!(!path.with_extension("json.tmp").exists());
@@ -194,15 +194,15 @@ mod tests {
     fn recent_files_are_unique_newest_first_and_capped() {
         let mut s = Settings::default();
         for i in 0..20 {
-            s.remember(Path::new(&format!("/f/{i}.nexo")));
+            s.remember(Path::new(&format!("/f/{i}.nex")));
         }
-        s.remember(Path::new("/f/15.nexo"));
+        s.remember(Path::new("/f/15.nex"));
         assert_eq!(s.recent.len(), MAX_RECENT);
-        assert_eq!(s.recent[0], Path::new("/f/15.nexo"));
+        assert_eq!(s.recent[0], Path::new("/f/15.nex"));
         assert_eq!(
             s.recent
                 .iter()
-                .filter(|p| *p == Path::new("/f/15.nexo"))
+                .filter(|p| *p == Path::new("/f/15.nex"))
                 .count(),
             1
         );

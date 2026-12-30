@@ -13,7 +13,7 @@
 //! A [`Project`] holds [`Item`]s (requirements, parts, verifications, risks and artifacts of the
 //! other Nodalia apps), the typed [`Link`]s between them, the engineering [`Change`]s that
 //! authorise edits and the [`Baseline`]s that freeze a state to compare against. It is saved as
-//! a `.nexo` file, plain JSON.
+//! a `.nex` file, plain JSON.
 //!
 //! Everything read from a file is hostile: sizes are capped ([`limits`]), identifiers are
 //! validated ([`Id`]), numbers are checked, and nothing here panics. What the model says about a

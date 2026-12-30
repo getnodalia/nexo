@@ -8,7 +8,7 @@
     clippy::todo,
     clippy::unreachable
 )]
-//! The `nexo` command line. Every command reads a `.nexo` file, does one thing and exits with
+//! The `nexo` command line. Every command reads a `.nex` file, does one thing and exits with
 //! a code a script can use: 0 for success, 1 when the project fails the check asked for, 2 for
 //! a wrong command line or a file that cannot be read.
 
@@ -21,7 +21,7 @@ use nexo_core::{ChangeState, Id, Kind, LinkKind, Project, State};
 pub const USAGE: &str = "\
 nexo: engineering life-cycle management from the command line
 
-usage: nexo <command> <file.nexo> [arguments]
+usage: nexo <command> <file.nex> [arguments]
 
 reading
   check <file> [--strict] [--json]   what is wrong or missing (exit 1 on errors; with --strict, on warnings too)
@@ -172,7 +172,7 @@ fn file(a: &Args, at: usize) -> Result<PathBuf, Fail> {
     a.pos
         .get(at)
         .map(PathBuf::from)
-        .ok_or_else(|| Fail::Usage("the .nexo file is missing".to_owned()))
+        .ok_or_else(|| Fail::Usage("the .nex file is missing".to_owned()))
 }
 
 fn load(path: &Path) -> Result<Project, Fail> {
@@ -883,7 +883,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("nexo-cli-{}-{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let _ = std::fs::create_dir_all(&dir);
-        dir.join("p.nexo")
+        dir.join("p.nex")
     }
 
     /// Requirement -> result from another tool -> evidence -> judged outcome, and what happens
@@ -1112,9 +1112,9 @@ mod tests {
         assert_eq!(run_args(&[]).0, 2);
         assert_eq!(run_args(&["frobnicate"]).0, 2);
         assert_eq!(run_args(&["check"]).0, 2);
-        let (code, _, err) = run_args(&["check", "/nonexistent/x.nexo"]);
+        let (code, _, err) = run_args(&["check", "/nonexistent/x.nex"]);
         assert_eq!(code, 2);
-        assert!(err.contains("x.nexo"));
+        assert!(err.contains("x.nex"));
         assert_eq!(run_args(&["check", "x", "--wat"]).0, 2);
         assert_eq!(run_args(&["--version"]).0, 0);
         assert_eq!(run_args(&["help"]).0, 0);

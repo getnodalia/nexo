@@ -85,9 +85,9 @@ this part changes, what the product weighs and costs, and whether it is ready to
   or has changed.
 - **Release gate.** One answer to "is this project ready to release", with the findings behind it.
 - **Everything else.** Unlimited undo, tabs for several projects, a command palette, CSV export of
-  the tables, drag and drop of `.nexo` files, English and Spanish, light and dark.
+  the tables, drag and drop of `.nex` files, English and Spanish, light and dark.
 
-The `.nexo` file is plain JSON, written atomically, with capped sizes and validated identifiers.
+The `.nex` file is plain JSON, written atomically, with capped sizes and validated identifiers.
 
 ## Download
 
@@ -103,8 +103,8 @@ You need a recent stable Rust toolchain. On Linux, the app also needs `libxkbcom
 ```bash
 git clone https://github.com/getnodalia/nexo.git
 cd nexo
-cargo run --release -p nexo-cli -- new scooter.nexo --sample
-cargo run --release -p nexo-app -- scooter.nexo
+cargo run --release -p nexo-cli -- new scooter.nex --sample
+cargo run --release -p nexo-app -- scooter.nex
 ```
 
 The gate that CI runs:
@@ -123,10 +123,10 @@ judges it against the requirement's target; `evidence check` reports results who
 JSON, and `check` and `gate` set the exit code.
 
 ```console
-$ nexo new scooter.nexo --sample
-$ nexo gate scooter.nexo
-$ nexo trace scooter.nexo REQ-001
-$ nexo bom scooter.nexo PRT-001 --csv
+$ nexo new scooter.nex --sample
+$ nexo gate scooter.nex
+$ nexo trace scooter.nex REQ-001
+$ nexo bom scooter.nex PRT-001 --csv
 ```
 
 ## Project status

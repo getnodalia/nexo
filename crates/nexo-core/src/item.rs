@@ -230,7 +230,7 @@ pub struct Evidence {
     pub tool: String,
     /// How the number was obtained: `analytic`, `numerical`, `empirical`, `experimental`.
     pub provenance: String,
-    /// The file the result came from, relative to the `.nexo` file or absolute.
+    /// The file the result came from, relative to the `.nex` file or absolute.
     pub file: String,
     /// The file's checksum when it was recorded.
     pub hash: String,
@@ -414,7 +414,7 @@ impl App {
 #[serde(default)]
 pub struct Artifact {
     pub app: App,
-    /// Relative to the `.nexo` file, or absolute.
+    /// Relative to the `.nex` file, or absolute.
     pub path: String,
     pub revision: String,
     /// A checksum of the file when it was linked, so a change in it is noticed.

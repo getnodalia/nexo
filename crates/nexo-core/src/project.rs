@@ -7,7 +7,7 @@ use crate::id::Id;
 use crate::item::Item;
 use crate::link::Link;
 
-/// The `format` field of every `.nexo` file.
+/// The `format` field of every `.nex` file.
 pub const FORMAT: &str = "nexo";
 /// The file format's version. A file with a higher one is refused, not guessed at.
 pub const VERSION: u32 = 1;

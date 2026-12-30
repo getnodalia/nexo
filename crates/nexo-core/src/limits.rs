@@ -2,7 +2,7 @@
 //! The sizes a project may have. A file that exceeds them is refused with an error naming the
 //! limit, so a hostile file cannot make the app allocate without bound.
 
-/// Largest `.nexo` file read, in bytes.
+/// Largest `.nex` file read, in bytes.
 pub const MAX_FILE_BYTES: u64 = 32 << 20;
 /// Most items in a project.
 pub const MAX_ITEMS: usize = 100_000;
